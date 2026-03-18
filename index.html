@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Mr. H ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --blue-soft: #A2D2FF; 
+            --blue-deep: #5E9ED9;
+            --bg-glass: rgba(255, 255, 255, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+        }
+
+        body {
+            background-color: #E0F2FE;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .floating-item {
+            position: absolute;
+            color: var(--blue-soft);
+            font-size: 20px;
+            z-index: -1;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            width: 85%;
+            max-width: 380px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(162, 210, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            animation: bounceIn 1s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .stage { display: none; }
+        .active { display: block; }
+
+        .typing {
+            font-size: 1.15rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #2C3E50;
+        }
+
+        .btn-group { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            background: var(--blue-soft);
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: var(--blue-deep);
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .pixel-img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #cake-icon {
+            font-size: 5rem;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            animation: wiggle 1.5s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .wishes-text {
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            color: #34495E;
+        }
+
+        strong { color: var(--blue-deep); display: block; margin-top: 10px; }
+
+        .container::-webkit-scrollbar { width: 4px; }
+        .container::-webkit-scrollbar-thumb { background: var(--blue-soft); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="bintang.mp4.mp4" type="video/mp4">
+    </video>
+
+    <div id="float-container"></div>
+
+    <div class="container">
+        <div id="stage1" class="stage active">
+            <p id="text1" class="typing"></p>
+            <div id="btn1-group" class="btn-group" style="display:none;">
+                <button onclick="checkUser(true)">Yep, that's me! </button>
+                <button onclick="checkUser(false)" style="background: #BDC3C7;">Nope. </button>
+            </div>
+            <div id="btn1-next" class="btn-group" style="display:none;">
+                <button onclick="nextStage(1, 2)">Show me! </button>
+            </div>
+        </div>
+
+        <div id="stage2" class="stage">
+            <p id="text2" class="typing"></p>
+            <div id="cake-icon" onclick="pokeCake()">🎂</div>
+            <p style="font-size: 0.8rem; color: #7F8C8D;">(Tap the cake to blow the candles!)</p>
+        </div>
+
+        <div id="stage3" class="stage">
+            <img src="us in pixel.png" alt="Us in Pixel" class="pixel-img">
+            <p id="text3" class="typing"></p>
+            <div id="btn3-group" class="btn-group" style="display:none;">
+                <button onclick="nextStage(3, 4)">my wishes? 💌</button>
+            </div>
+        </div>
+
+        <div id="stage4" class="stage">
+            <div class="wishes-text">
+                <strong>Happy birthday, mi favo polo! </strong>
+                praise god! first of all, happy birthday to you! it’s such a blessing to see you enter this next, more serious chapter of your life. i was gonna go with the usual "long life and good health," but that’s way too basic and "template," right?
+
+                <strong>my wishes and prayers... </strong>
+                first and foremost, i pray that your faith in him keeps growing deeper. may you be blessed wherever you go, and may god use you even more to spread kindness and truth. i hope you stay healthy—not just physically, but spiritually and mentally too. i also pray for your family; may god continue to use and bless them!
+
+                regarding your studies, i’m rooting for everything to go smoothly. i pray you’ll graduate right on time, and that you’re given the strength and wisdom to power through it all. and for your ministry, i hope everything you do is pleasing to Him.
+
+                <strong>a little thank you... </strong>
+                thank you for choosing to grow and become a better version of yourself lately. thank you for pushing through, even when life feels heavy—you’ve been doing amazing! keep praying, because prayer really is our breath of life.
+
+                that's all, detailnya di wa ajaaa (tbh sy malu) HEHEHEHEHE
+            </div>
+            <div class="btn-group">
+                <button onclick="alert('back ke WA dungs :D')">dun don done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            const icons = ['⭐', '💙', '✨', '☁️'];
+            item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.getElementById('float-container').appendChild(item);
+            setTimeout(() => { item.remove(); }, 6000);
+        }
+        setInterval(createFloatingItem, 400);
+
+        function typeWriter(elementId, text, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) callback();
+            }
+            type();
+        }
+
+        window.onload = () => {
+            typeWriter("text1", "Hi! Is this really Mr. H?", 60, () => {
+                document.getElementById("btn1-group").style.display = "flex";
+            });
+        };
+
+        function checkUser(isH) {
+            document.getElementById("btn1-group").style.display = "none";
+            if (isH) {
+                typeWriter("text1", "That's great! I have a surprise for youuu... ", 50, () => {
+                    document.getElementById("btn1-next").style.display = "flex";
+                });
+            } else {
+                typeWriter("text1", "Sorry then, you have to stop here :P", 50);
+            }
+        }
+
+        function nextStage(current, next) {
+            document.getElementById(`stage${current}`).classList.remove('active');
+            document.getElementById(`stage${next}`).classList.add('active');
+            if (next === 2) typeWriter("text2", "Tap on the cake!!!", 60);
+            else if (next === 3) typeWriter("text3", "Ta-daaa! ✨", 60, () => {
+                document.getElementById("btn3-group").style.display = "flex";
+            });
+            else if (next === 4) {
+                confetti({ 
+                    particleCount: 150, 
+                    spread: 70, 
+                    origin: { y: 0.6 }, 
+                    colors: ['#A2D2FF', '#FFFFFF', '#5E9ED9'] 
+                });
+            }
+        }
+
+        function pokeCake() {
+            confetti({ 
+                particleCount: 100, 
+                scalar: 1.2, 
+                emoji: ['💙', '✨', '🎂', '☁️'], 
+                origin: { y: 0.5 } 
+            });
+            setTimeout(() => nextStage(2, 3), 800);
+        }
+    </script>
+</body>
+</html>
